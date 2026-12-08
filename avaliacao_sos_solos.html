@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174c43">
+<title>Avaliação de Extensão | SOS Solos</title>
+<style>
+:root{--green:#174c43;--green2:#267463;--mint:#e8f2ee;--ink:#20302c;--muted:#687873;--line:#dce5e1;--bg:#f4f7f5;--white:#fff;--amber:#fff4dc;--red:#a43c35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#123e37,#267463);color:#fff;padding:25px max(18px,calc((100% - 1100px)/2))}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}
+header h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:7px 0}
+header p{margin:7px 0 0;max-width:750px;color:#e2eeea}
+main{max-width:1100px;margin:22px auto;padding:0 16px 50px}
+.notice{background:#fff8e8;border:1px solid #f0dfb7;border-radius:12px;padding:12px 15px;color:#65522c;font-size:13px;margin-bottom:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;font:600 14px inherit;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8efec;color:var(--green)}button.outline{background:#fff;color:var(--green);border:1px solid var(--line)}button.danger{background:#fff0ef;color:var(--red);border:1px solid #f1d1ce}
+button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #a9d5c8;outline-offset:1px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:transparent;color:var(--muted);border-radius:8px 8px 0 0;padding:11px 14px}
+.tab.active{background:#e4efea;color:var(--green);box-shadow:inset 0 -3px var(--green);font-weight:750}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #173e3510}
+.card h2,.card h3{margin:0 0 12px;color:var(--green)}h2{font-size:20px}h3{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:#40534c}
+input,textarea,select{width:100%;border:1px solid #ccd9d3;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:75px;resize:vertical}
+.small{font-size:12px;color:var(--muted)}
+.score-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1ef}
+.score-row:last-child{border-bottom:0}.score-row strong{display:block;font-size:14px}.score-row small{color:var(--muted)}
+.levels{display:flex;gap:5px;align-items:center}.levels label{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700;background:#fff}
+.levels input{position:absolute;opacity:0;width:1px;height:1px}.levels label:has(input:checked){background:var(--green);color:#fff;border-color:var(--green)}
+.points{font-weight:800;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--mint);padding:14px;border-radius:10px;margin-top:13px;font-weight:750}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#f5f8f6;padding:12px;border-radius:10px}.metric b{font-size:22px;color:var(--green);display:block}
+.team-list{display:grid;gap:10px}.team-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);padding:13px;border-radius:11px;background:#fff}
+.team-item h3{margin:0}.team-item p{margin:3px 0;color:var(--muted);font-size:12px}
+.student-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfdfc}
+.student-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.score-row{grid-template-columns:1fr}.levels{justify-content:flex-start}.metrics{grid-template-columns:repeat(2,1fr)}.team-item{align-items:flex-start;flex-direction:column}.toolbar button{flex:1}}
+@media print{body{background:white;font-size:12px}header{background:white;color:#111;padding:10px 0;border-bottom:2px solid #174c43}header p{color:#333}main{max-width:none;margin:0;padding:0}.notice,.toolbar,.tabs,.no-print,footer{display:none!important}.panel{display:none!important}.panel.active{display:block!important}.card{box-shadow:none;break-inside:avoid;padding:10px;margin:8px 0}.student-card{break-inside:avoid}.score-row{padding:5px 0}.levels label{width:24px;height:24px}.print-only{display:block!important}}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">FATEC Sertão Central · Gestão do Agronegócio · 2026.2</div>
+  <h1>Avaliação de Extensão | SOS Solos</h1>
+  <p>Instrumento de acompanhamento formativo — avaliação coletiva da equipe e avaliação individual dos estudantes.</p>
+</header>
+<main>
+  <div class="notice"><b>Armazenamento:</b> os registros são salvos automaticamente neste navegador e neste dispositivo. Exporte regularmente um arquivo de backup. Para usar os mesmos dados em outros dispositivos, importe o backup ou utilize uma versão conectada a uma planilha em nuvem.</div>
+  <div class="toolbar no-print">
+    <button onclick="newTeam()">＋ Nova equipe</button>
+    <button class="secondary" onclick="exportJSON()">Exportar backup</button>
+    <button class="secondary" onclick="document.getElementById('importFile').click()">Importar backup</button>
+    <button class="outline" onclick="exportCSV()">Exportar planilha CSV</button>
+    <button class="outline" onclick="window.print()">Imprimir ficha aberta</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)">
+  </div>
+  <div class="tabs no-print">
+    <button class="tab active" data-tab="teams" onclick="showTab('teams')">Equipes cadastradas</button>
+    <button class="tab" data-tab="edit" onclick="showTab('edit')">Ficha de avaliação</button>
+    <button class="tab" data-tab="guide" onclick="showTab('guide')">Orientações</button>
+  </div>
+  <section id="teams" class="panel active">
+    <div class="card">
+      <h2>Equipes cadastradas</h2>
+      <div class="metrics">
+        <div class="metric"><b id="nTeams">0</b><span class="small">Equipes</span></div>
+        <div class="metric"><b id="nStudents">0</b><span class="small">Estudantes</span></div>
+        <div class="metric"><b id="nProducers">0</b><span class="small">Produtores atendidos</span></div>
+        <div class="metric"><b id="nFinished">0</b><span class="small">Equipes avaliadas</span></div>
+      </div>
+    </div>
+    <div id="teamList" class="team-list"></div>
+  </section>
+  <section id="edit" class="panel">
+    <div class="card">
+      <div class="actions no-print" style="justify-content:space-between">
+        <h2 style="margin:0">Identificação da equipe</h2>
+        <button class="secondary" onclick="showTab('teams')">Voltar às equipes</button>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="field"><label for="teamName">Nome/identificação da equipe</label><input id="teamName" placeholder="Ex.: Equipe 1"></div>
+        <div class="field"><label for="evalDate">Data da avaliação</label><input id="evalDate" type="date"></div>
+        <div class="field"><label for="teacher">Professor avaliador</label><input id="teacher" value="Fernando Sarmento de Oliveira"></div>
+        <div class="field"><label for="format">Modalidade de devolutiva</label><input id="format" placeholder="Folheto, vídeo, cartilha, relatório..."></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>1. Avaliação coletiva — 70 pontos</h2>
+      <p class="small">Selecione um nível por critério. Pontuação: nível 4 = 100%; nível 3 = 75%; nível 2 = 50%; nível 1 = 25%; nível 0 = 0%.</p>
+      <div id="collectiveCriteria"></div>
+      <div class="total"><span>Total coletivo</span><span id="collectiveTotal">0 / 70</span></div>
+      <div class="field" style="margin-top:12px"><label for="collectiveFeedback">Observações gerais sobre o desempenho da equipe</label><textarea id="collectiveFeedback" placeholder="Registre evidências, pontos fortes e aspectos a aprimorar..."></textarea></div>
+    </div>
+    <div class="card">
+      <h2>2. Alcance extensionista</h2>
+      <div class="grid">
+        <div class="field"><label>Produtores contatados</label><input type="number" min="0" id="contacted" value="0"></div>
+        <div class="field"><label>Produtores efetivamente atendidos</label><input type="number" min="0" id="producers" value="0"></div>
+        <div class="field"><label>Propriedades envolvidas</label><input type="number" min="0" id="properties" value="0"></div>
+        <div class="field"><label>Comunidades/localidades alcançadas</label><input id="communities" placeholder="Descrever localidades"></div>
+        <div class="field"><label>Amostras de solo avaliadas</label><input type="number" min="0" id="samples" value="0"></div>
+        <div class="field"><label>Orientações entregues</label><input type="number" min="0" id="guidances" value="0"></div>
+        <div class="field"><label>Devolutivas efetivamente realizadas</label><input type="number" min="0" id="returns" value="0"></div>
+        <div class="field"><label>Continuidade do contato</label><select id="continuity"><option value="">Selecionar</option><option>Sim</option><option>Em andamento</option><option>Não</option></select></div>
+        <div class="field full"><label>Articulações, mobilização e observações sobre o alcance</label><textarea id="reachNotes" placeholder="Associações, comunidades, instituições parceiras, estratégias de mobilização..."></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>3. Avaliação individual — 30 pontos por estudante</h2>
+      <p class="small">Cadastre todos os integrantes da equipe. Cada estudante terá pontuação individual própria, vinculada à mesma avaliação coletiva.</p>
+      <div id="students"></div>
+      <button class="secondary no-print" onclick="addStudent()">＋ Adicionar estudante</button>
+    </div>
+    <div class="card">
+      <h2>4. Devolutiva formativa do professor</h2>
+      <div class="grid">
+        <div class="field"><label>Principal qualidade da equipe</label><textarea id="strength"></textarea></div>
+        <div class="field"><label>Principal contribuição aos produtores</label><textarea id="contribution"></textarea></div>
+        <div class="field"><label>Aspecto técnico a aprimorar</label><textarea id="technical"></textarea></div>
+        <div class="field"><label>Aspecto de organização/participação a melhorar</label><textarea id="improve"></textarea></div>
+        <div class="field full"><label>Sugestões para continuidade ou aperfeiçoamento</label><textarea id="nextSteps"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="actions no-print">
+        <button onclick="saveCurrent()">Salvar avaliação</button>
+        <button class="secondary" onclick="window.print()">Imprimir esta equipe</button>
+        <button class="outline" onclick="showTab('teams')">Concluir e voltar</button>
+      </div>
+      <p class="small">O salvamento é automático enquanto você preenche. Use “Salvar avaliação” para confirmar e atualizar o painel de equipes.</p>
+      <div id="finalSummary"></div>
+    </div>
+  </section>
+  <section id="guide" class="panel">
+    <div class="card">
+      <h2>Orientações de preenchimento</h2>
+      <h3>Escala de desempenho</h3>
+      <p><b>4 — Excelente:</b> atende plenamente ao critério, com qualidade e autonomia.</p>
+      <p><b>3 — Bom:</b> atende satisfatoriamente, com pequenas limitações.</p>
+      <p><b>2 — Regular:</b> atende parcialmente, apresentando limitações relevantes.</p>
+      <p><b>1 — Insuficiente:</b> apresenta participação ou resultado muito limitado.</p>
+      <p><b>0 — Não apresentado/não demonstrado:</b> ausência de evidências ou não realização.</p>
+      <h3>Critérios coletivos</h3>
+      <ol><li>Apresentação do projeto — 15 pontos.</li><li>Qualidade dos materiais produzidos — 15 pontos.</li><li>Qualidade técnica das orientações — 20 pontos.</li><li>Alcance e envolvimento extensionista — 15 pontos.</li><li>Organização e comprovação das atividades — 5 pontos.</li></ol>
+      <h3>Critérios individuais</h3>
+      <ol><li>Participação nas etapas — 10 pontos.</li><li>Contribuição efetiva — 10 pontos.</li><li>Responsabilidade e colaboração — 5 pontos.</li><li>Aprendizagem e reflexão — 5 pontos.</li></ol>
+      <p><b>Nota final de cada estudante:</b> pontuação coletiva da equipe (até 70) + pontuação individual (até 30).</p>
+      <p><b>Importante:</b> não há número mínimo obrigatório de produtores. Valorize a ampliação do alcance, mas considere também a qualidade da interação, a pertinência das orientações e a iniciativa de mobilização. Não confunda liderança ou exposição oral com participação efetiva.</p>
+      <p><b>Limites técnicos:</b> as avaliações simplificadas de solo têm caráter educativo e orientativo e não substituem análises laboratoriais completas quando necessárias.</p>
+    </div>
+  </section>
+</main>
+<footer>Instrumento de avaliação formativa · Projeto SOS Solos · FATEC Sertão Central</footer>
+<script>
+const KEY='sos_solos_avaliacoes_v1';
+const cCriteria=[
+ ['Apresentação do projeto',15,'Organização, clareza, domínio do conteúdo, participação dos integrantes e capacidade de explicar as atividades realizadas.'],
+ ['Qualidade dos materiais produzidos',15,'Organização, criatividade, linguagem acessível, utilidade prática e adequação ao público produtor.'],
+ ['Qualidade técnica das orientações',20,'Coerência entre diagnóstico, interpretação e recomendações; fundamentação técnica e adequação à realidade da propriedade.'],
+ ['Alcance e envolvimento extensionista',15,'Número de produtores alcançados, diversidade de propriedades, iniciativa de mobilização e qualidade da interação com o público.'],
+ ['Organização e comprovação das atividades',5,'Registros, evidências, documentação dos atendimentos e organização dos produtos entregues.']
+];
+const iCriteria=[
+ ['Participação nas etapas',10,'Envolvimento na preparação, treinamento, atendimento aos produtores e interpretação dos resultados.'],
+ ['Contribuição efetiva',10,'Execução de tarefas, participação nas discussões, elaboração de materiais e contribuição para as recomendações.'],
+ ['Responsabilidade e colaboração',5,'Cumprimento dos compromissos, iniciativa, organização, comunicação e colaboração com os colegas.'],
+ ['Aprendizagem e reflexão',5,'Capacidade de reconhecer o que aprendeu, relacionar teoria e prática e avaliar a contribuição social da atividade.']
+];
+let data=load(), current=null, draftStudents=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function uid(){return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='teams')renderTeams();window.scrollTo({top:0,behavior:'smooth'})}
+function newTeam(){current=uid();draftStudents=[];clearForm();document.getElementById('teamName').value='';document.getElementById('evalDate').value=new Date().toISOString().slice(0,10);addStudent();showTab('edit')}
+function clearForm(){
+ ['teacher','format','collectiveFeedback','communities','continuity','reachNotes','strength','contribution','technical','improve','nextSteps'].forEach(id=>document.getElementById(id).value=id==='teacher'?'Fernando Sarmento de Oliveira':'');
+ ['contacted','producers','properties','samples','guidances','returns'].forEach(id=>document.getElementById(id).value=0);
+ renderCriteria('collectiveCriteria',cCriteria,'c');document.getElementById('students').innerHTML='';updateTotals();
+}
+function renderCriteria(target,criteria,prefix,values={},notes={}){
+ const root=document.getElementById(target);root.innerHTML='';
+ criteria.forEach((c,i)=>{
+  const row=document.createElement('div');row.className='score-row';
+  row.innerHTML=`<div><strong>${i+1}. ${esc(c[0])} <span class="small">(${c[1]} pontos)</span></strong><small>${esc(c[2])}</small><div class="field" style="margin-top:8px"><input data-note="${prefix}${i}" placeholder="Observações / evidências (opcional)" value="${esc(notes[i]||'')}"></div></div><div><div class="levels" role="group" aria-label="Nível de desempenho ${esc(c[0])}">${[0,1,2,3,4].map(n=>`<label title="Nível ${n}"><input type="radio" name="${prefix}${i}" value="${n}" ${String(values[i]??'')===String(n)?'checked':''}><span>${n}</span></label>`).join('')}</div><div class="points" id="pts-${prefix}${i}" style="text-align:right;margin-top:5px">— / ${c[1]}</div></div>`;
+  root.appendChild(row);
+ });
+ root.querySelectorAll('input[type=radio],input[data-note]').forEach(el=>el.addEventListener('change',()=>{updateTotals();autoSave()}));
+ root.querySelectorAll('input[data-note]').forEach(el=>el.addEventListener('input',autoSave));
+}
+function addStudent(student={}){const id=student.id||uid();const obj={id,name:student.name||'',levels:student.levels||{},notes:student.notes||{}};draftStudents.push(obj);renderStudents();autoSave()}
+function renderStudents(){
+ const root=document.getElementById('students');root.innerHTML='';
+ draftStudents.forEach((s,idx)=>{
+  const box=document.createElement('div');box.className='student-card';box.innerHTML=`<div class="student-head"><h3>Estudante ${idx+1}</h3><div class="actions no-print"><span class="points" id="studentTotal-${s.id}">0 / 30</span><button class="danger" onclick="removeStudent('${s.id}')">Remover</button></div></div><div class="field" style="margin:10px 0"><label>Nome completo</label><input data-name="${s.id}" placeholder="Nome do estudante" value="${esc(s.name)}"></div><div id="criteria-${s.id}"></div><div class="total"><span>Nota individual</span><span class="points" id="studentScore-${s.id}">0 / 30</span></div><div class="field" style="margin-top:10px"><label>Observação individual / evidências</label><textarea data-general="${s.id}" placeholder="Registre a contribuição específica deste estudante...">${esc(s.general||'')}</textarea></div>`;
+  root.appendChild(box);
+  renderCriteria('criteria-'+s.id,iCriteria,'s'+s.id+'_',s.levels,s.notes);
+ });
+ root.querySelectorAll('[data-name]').forEach(el=>el.addEventListener('input',()=>{const s=draftStudents.find(x=>x.id===el.dataset.name);s.name=el.value;autoSave()}));
+ root.querySelectorAll('[data-general]').forEach(el=>el.addEventListener('input',()=>{const s=draftStudents.find(x=>x.id===el.dataset.general);s.general=el.value;autoSave()}));
+ updateTotals();
+}
+function removeStudent(id){if(!confirm('Remover este estudante da equipe?'))return;draftStudents=draftStudents.filter(s=>s.id!==id);renderStudents();autoSave()}
+function readLevels(root,prefix,criteria){
+ const levels={},notes={};criteria.forEach((c,i)=>{const checked=root.querySelector(`input[name="${prefix}${i}"]:checked`);if(checked)levels[i]=Number(checked.value);const note=root.querySelector(`[data-note="${prefix}${i}"]`);if(note&&note.value)notes[i]=note.value});return {levels,notes};
+}
+function score(criteria,levels){return criteria.reduce((sum,c,i)=>sum+(levels[i]===undefined?0:c[1]*levels[i]/4),0)}
+function fmt(n){return Number(n.toFixed(1)).toLocaleString('pt-BR',{maximumFractionDigits:1})}
+function updateTotals(){
+ const croot=document.getElementById('collectiveCriteria');if(croot){const x=readLevels(croot,'c',cCriteria);const total=score(cCriteria,x.levels);document.getElementById('collectiveTotal').textContent=fmt(total)+' / 70';cCriteria.forEach((c,i)=>{const el=document.getElementById('pts-c'+i);if(el)el.textContent=(x.levels[i]===undefined?'—':fmt(c[1]*x.levels[i]/4))+' / '+c[1]})}
+ draftStudents.forEach(s=>{const root=document.getElementById('criteria-'+s.id);if(!root)return;const x=readLevels(root,'s'+s.id+'_',iCriteria);const total=score(iCriteria,x.levels);const el=document.getElementById('studentScore-'+s.id);if(el)el.textContent=fmt(total)+' / 30';const h=document.getElementById('studentTotal-'+s.id);if(h)h.textContent=fmt(total)+' / 30';iCriteria.forEach((c,i)=>{const p=document.getElementById('pts-s'+s.id+'_'+i);if(p)p.textContent=(x.levels[i]===undefined?'—':fmt(c[1]*x.levels[i]/4))+' / '+c[1]})});
+}
+function formValue(id){return document.getElementById(id).value}
+function collectDraft(){
+ const c=readLevels(document.getElementById('collectiveCriteria'),'c',cCriteria);
+ const students=draftStudents.map(s=>{const root=document.getElementById('criteria-'+s.id);const x=root?readLevels(root,'s'+s.id+'_',iCriteria):{levels:s.levels,notes:s.notes};const nameEl=document.querySelector(`[data-name="${s.id}"]`),genEl=document.querySelector(`[data-general="${s.id}"]`);return {...s,name:nameEl?nameEl.value:s.name,levels:x.levels,notes:x.notes,general:genEl?genEl.value:s.general||''}});
+ return {id:current,name:formValue('teamName'),date:formValue('evalDate'),teacher:formValue('teacher'),format:formValue('format'),collective:{levels:c.levels,notes:c.notes,feedback:formValue('collectiveFeedback')},reach:{contacted:+formValue('contacted'),producers:+formValue('producers'),properties:+formValue('properties'),communities:formValue('communities'),samples:+formValue('samples'),guidances:+formValue('guidances'),returns:+formValue('returns'),continuity:formValue('continuity'),notes:formValue('reachNotes')},students,feedback:{strength:formValue('strength'),contribution:formValue('contribution'),technical:formValue('technical'),improve:formValue('improve'),nextSteps:formValue('nextSteps')},updated:new Date().toISOString()};
+}
+let saveTimer;
+function autoSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(!current)return;const obj=collectDraft();const idx=data.findIndex(x=>x.id===current);if(idx>=0)data[idx]=obj;else data.push(obj);persist();},350)}
+function saveCurrent(){
+ if(!formValue('teamName').trim()){alert('Informe a identificação da equipe antes de salvar.');document.getElementById('teamName').focus();return}
+ const obj=collectDraft();const idx=data.findIndex(x=>x.id===current);if(idx>=0)data[idx]=obj;else data.push(obj);persist();renderTeams();
+ const cscore=score(cCriteria,obj.collective.levels);
+ document.getElementById('finalSummary').innerHTML=`<div class="total"><span>Avaliação coletiva salva</span><b>${fmt(cscore)} / 70</b></div><p class="small">Nota final de cada estudante = ${fmt(cscore)} pontos coletivos + pontuação individual (até 30 pontos).</p>`;
+ alert('Avaliação da equipe salva neste navegador.');}
+function openTeam(id){const t=data.find(x=>x.id===id);if(!t)return;current=id;draftStudents=JSON.parse(JSON.stringify(t.students||[]));clearForm();
+ const set=(k,v)=>document.getElementById(k).value=v??'';
+ set('teamName',t.name);set('evalDate',t.date);set('teacher',t.teacher);set('format',t.format);set('collectiveFeedback',t.collective?.feedback);
+ renderCriteria('collectiveCriteria',cCriteria,'c',t.collective?.levels||{},t.collective?.notes||{});
+ const r=t.reach||{};Object.entries({contacted:r.contacted,producers:r.producers,properties:r.properties,communities:r.communities,samples:r.samples,guidances:r.guidances,returns:r.returns,continuity:r.continuity,reachNotes:r.notes}).forEach(([k,v])=>set(k,v));
+ const f=t.feedback||{};Object.entries({strength:f.strength,contribution:f.contribution,technical:f.technical,improve:f.improve,nextSteps:f.nextSteps}).forEach(([k,v])=>set(k,v));
+ renderStudents();showTab('edit');}
+function renderTeams(){
+ document.getElementById('nTeams').textContent=data.length;
+ document.getElementById('nStudents').textContent=data.reduce((s,t)=>s+(t.students||[]).length,0);
+ document.getElementById('nProducers').textContent=data.reduce((s,t)=>s+(t.reach?.producers||0),0);
+ document.getElementById('nFinished').textContent=data.filter(t=>t.name&&t.students?.length).length;
+ const root=document.getElementById('teamList');
+ if(!data.length){root.innerHTML='<div class="card empty">Nenhuma equipe cadastrada ainda.<br>Selecione “Nova equipe” para começar.</div>';return}
+ root.innerHTML=data.map(t=>{const cs=score(cCriteria,t.collective?.levels||{});return `<div class="team-item"><div><h3>${esc(t.name||'Equipe sem identificação')}</h3><p>${(t.students||[]).length} estudante(s) · ${t.reach?.producers||0} produtor(es) atendido(s) · ${esc(t.date||'Sem data')}</p></div><div class="actions"><span class="points">${fmt(cs)}/70 coletivo</span><button onclick="openTeam('${t.id}')">Abrir / editar</button><button class="danger" onclick="deleteTeam('${t.id}')">Excluir</button></div></div>`}).join('');
+}
+function deleteTeam(id){if(!confirm('Excluir permanentemente esta equipe e suas avaliações deste navegador? Exporte um backup antes, se necessário.'))return;data=data.filter(x=>x.id!==id);persist();renderTeams()}
+function exportJSON(){const blob=new Blob([JSON.stringify({app:'SOS Solos Avaliação',version:1,exported:new Date().toISOString(),teams:data},null,2)],{type:'application/json'});download(blob,'backup_sos_solos.json')}
+function importJSON(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const incoming=Array.isArray(obj)?obj:obj.teams;if(!Array.isArray(incoming))throw Error('Formato inválido');if(!confirm(`Importar ${incoming.length} equipe(s)? Registros com o mesmo identificador serão atualizados; os demais serão mantidos.`))return;incoming.forEach(t=>{if(!t.id)t.id=uid();const i=data.findIndex(x=>x.id===t.id);if(i>=0)data[i]=t;else data.push(t)});persist();renderTeams();alert('Backup importado com sucesso.')}catch(err){alert('Não foi possível importar: '+err.message)}e.target.value=''};reader.readAsText(file)}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportCSV(){
+ const rows=[['Equipe','Data','Professor','Estudante','Nota coletiva (70)','Nota individual (30)','Nota final (100)','Produtores atendidos','Propriedades','Amostras','Devolutivas','Formato de devolutiva']];
+ data.forEach(t=>{const cs=score(cCriteria,t.collective?.levels||{});(t.students||[]).forEach(s=>{const is=score(iCriteria,s.levels||{});rows.push([t.name,t.date,t.teacher,s.name,cs,is,cs+is,t.reach?.producers||0,t.reach?.properties||0,t.reach?.samples||0,t.reach?.returns||0,t.format])})});
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'avaliacoes_sos_solos.csv');
+}
+document.getElementById('edit').addEventListener('input',e=>{if(e.target.matches('input,textarea,select'))autoSave()});
+renderTeams();
+</script>
+</body></html>
